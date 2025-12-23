@@ -112,9 +112,10 @@ plt.ylabel("Amplitude")
 plt.title("FFT of input")
 plt.savefig("input_fft.png")
 
+# use findpeaks on the fft to find peaks that are at least half the max amplitude across all frequencies
 max_freqs, props = sig.find_peaks(real_input_fft, height=(np.max(real_input_fft)/2, np.inf))
 
-
+# print the 
 print(f"max freqs: {x_axis[max_freqs]}")
 
 # make and plot spectrogram of input to identify noise
@@ -156,7 +157,7 @@ freqs_y = fftfreq(n_samples, 1/sr)
 
 plt.figure()
 plt.plot(freqs_y,np.abs(fft_y))
-plt.title("FFT of output after 4 cascaded first-order lowpasses")
+plt.title("FFT of output after 10 cascaded first-order lowpasses")
 plt.savefig("output_fft.png")
 
 # waveform comparison
@@ -166,7 +167,9 @@ plt.plot(samples,input)
 plt.title("Input")
 plt.subplot(212)
 plt.plot(samples,y_2)
-plt.title("output")
+plt.title("Low-passed output")
+plt.xlabel("samples")
+plt.ylabel("amplitude")
 plt.tight_layout()
 plt.savefig("waveforms.png")
 
@@ -195,7 +198,9 @@ plt.plot(samples,input)
 plt.title("Input")
 plt.subplot(212)
 plt.plot(samples,y_notch_2)
-plt.title("output")
+plt.title("Notch processed output")
+plt.xlabel("samples")
+plt.ylabel("amplitude")
 plt.tight_layout()
 plt.savefig("waveforms_notch.png")
 
@@ -205,6 +210,7 @@ freqs_y = fftfreq(n_samples, 1/sr)
 plt.figure()
 plt.plot(freqs_y,np.abs(fft_y_notch))
 plt.title("FFT of output after 3 cascaded 2nd-order notch filters")
+plt.xlabel("Frequency (Hz)")
 plt.savefig("output_fft_notch.png")
 
 # write notch as the output
